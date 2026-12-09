@@ -1,0 +1,24 @@
+# Dependencies
+**/node_modules/
+**/.venv/
+**/__pycache__/
+*.pyc
+**/.pytest_cache/
+
+# Environment secrets
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Vector DB & runtime artifacts
+rag-service/chroma_data/
+rag-service/chroma_e2e_tmp/
+client/dist/
+eval/e2e/test-results/
+eval/e2e/playwright-report/
+eval/e2e/blob-report/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

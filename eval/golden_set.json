@@ -1,0 +1,303 @@
+{
+  "college": [
+    {
+      "id": "C01",
+      "question": "Who is the instructor for CS301 and what percentage of the grade comes from Programming Labs?",
+      "expected_answer": "Dr. Elena Vance; Programming Labs account for 40% of the grade.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 1,
+      "evidence_keywords": ["Elena Vance", "40%"],
+      "answer_keywords": ["Vance", "40%"]
+    },
+    {
+      "id": "C02",
+      "question": "What is the late submission penalty policy for labs in CS301?",
+      "expected_answer": "10% penalty per calendar day up to 3 days.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 1,
+      "evidence_keywords": ["10%", "3 days"],
+      "answer_keywords": ["10%", "3"]
+    },
+    {
+      "id": "C03",
+      "question": "What does Master Theorem case 2 give when f(n) = Theta(n^(log_b a))?",
+      "expected_answer": "T(n) = Theta(n^(log_b a) * log n).",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 1,
+      "evidence_keywords": ["Master Theorem", "log n"],
+      "answer_keywords": ["log n"]
+    },
+    {
+      "id": "C04",
+      "question": "Where are data record pointers stored in a B+ Tree and how are leaf nodes connected?",
+      "expected_answer": "Exclusively in leaf nodes; leaf nodes are linked sequentially in a doubly-linked list.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 2,
+      "evidence_keywords": ["leaf nodes", "doubly-linked list"],
+      "answer_keywords": ["leaf", "doubly-linked"]
+    },
+    {
+      "id": "C05",
+      "question": "With 4096-byte pages, 8-byte keys, and 6-byte pointers, how many keys fit in each B+ Tree internal node?",
+      "expected_answer": "Up to 292 keys.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 2,
+      "evidence_keywords": ["4096", "292"],
+      "answer_keywords": ["292"]
+    },
+    {
+      "id": "C06",
+      "question": "What are the three recovery phases in ARIES and in what exact order do they execute?",
+      "expected_answer": "Analysis, Redo, and Undo.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 3,
+      "evidence_keywords": ["ARIES", "Analysis", "Redo", "Undo"],
+      "answer_keywords": ["Analysis", "Redo", "Undo"]
+    },
+    {
+      "id": "C07",
+      "question": "How does Write-Ahead Logging (WAL) guarantee Atomicity and Durability?",
+      "expected_answer": "By writing REDO and UNDO log records to stable disk before dirty buffer pages are flushed.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 3,
+      "evidence_keywords": ["Write-Ahead Logging", "REDO", "UNDO", "dirty buffer"],
+      "answer_keywords": ["REDO", "UNDO"]
+    },
+    {
+      "id": "C08",
+      "question": "How does Strict Two-Phase Locking (Strict 2PL) prevent cascading aborts?",
+      "expected_answer": "It holds all exclusive write locks until transaction commit or abort.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 3,
+      "evidence_keywords": ["Strict 2PL", "exclusive write locks", "commit or abort"],
+      "answer_keywords": ["exclusive", "commit"]
+    },
+    {
+      "id": "C09",
+      "question": "What dependency type is eliminated by Third Normal Form (3NF) versus Second Normal Form (2NF)?",
+      "expected_answer": "2NF removes partial dependencies; 3NF removes transitive dependencies.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 4,
+      "evidence_keywords": ["partial dependencies", "transitive dependencies"],
+      "answer_keywords": ["partial", "transitive"]
+    },
+    {
+      "id": "C10",
+      "question": "What condition defines Boyce-Codd Normal Form (BCNF) and what trade-off does BCNF decomposition have?",
+      "expected_answer": "For every non-trivial dependency X -> Y, X must be a superkey; it is lossless-join but not always dependency-preserving.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 4,
+      "evidence_keywords": ["superkey", "lossless-join", "dependency-preserving"],
+      "answer_keywords": ["superkey", "lossless"]
+    },
+    {
+      "id": "C11",
+      "question": "What is the Effective Access Time (EAT) when TLB hit rate is 98%, TLB lookup is 1 ns, and RAM access is 100 ns?",
+      "expected_answer": "103 ns.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 5,
+      "evidence_keywords": ["98%", "103 ns"],
+      "answer_keywords": ["103"]
+    },
+    {
+      "id": "C12",
+      "question": "Which page replacement algorithm exhibits Belady's Anomaly and which algorithms avoid it?",
+      "expected_answer": "FIFO exhibits Belady's Anomaly; LRU and Optimal avoid it via the stack property.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 5,
+      "evidence_keywords": ["Belady", "FIFO", "LRU", "Optimal"],
+      "answer_keywords": ["FIFO", "LRU"]
+    },
+    {
+      "id": "C13",
+      "question": "How does TCP Reno adjust cwnd during Slow Start versus upon a 3-duplicate-ACK loss event?",
+      "expected_answer": "Slow Start doubles cwnd every RTT; Fast Retransmit halves cwnd on 3 duplicate ACKs.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 6,
+      "evidence_keywords": ["Slow Start", "doubles", "halves"],
+      "answer_keywords": ["double", "halv"]
+    },
+    {
+      "id": "C14",
+      "question": "What is the runtime complexity of Dijkstra's algorithm with a binary min-heap?",
+      "expected_answer": "O((V + E) log V).",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 6,
+      "evidence_keywords": ["Dijkstra", "O((V + E) log V)"],
+      "answer_keywords": ["log V"]
+    },
+    {
+      "id": "C15",
+      "question": "Which shortest-path algorithm detects negative-weight cycles and in what time complexity?",
+      "expected_answer": "Bellman-Ford in O(V * E) time.",
+      "expected_filename": "college_cs_syllabus_and_notes.pdf",
+      "expected_page": 6,
+      "evidence_keywords": ["Bellman-Ford", "negative-weight cycles", "O(V * E)"],
+      "answer_keywords": ["Bellman-Ford", "V * E"]
+    }
+  ],
+  "research": [
+    {
+      "id": "R01",
+      "question": "What two distinct hardware bottlenecks affect autoregressive Transformer inference and long-context training?",
+      "expected_answer": "Memory-bandwidth bound attention materialization during training/prefill, and KV-cache fragmentation plus weight memory capacity during decoding.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 1,
+      "evidence_keywords": ["KV-cache fragmentation", "attention materialization"],
+      "answer_keywords": ["KV-cache", "memory"]
+    },
+    {
+      "id": "R02",
+      "question": "How does FlashAttention-2 avoid writing the quadratic N x N attention matrix to GPU HBM?",
+      "expected_answer": "Via block-wise tiling in fast on-chip GPU SRAM, reducing non-matmul FLOPs and parallelizing across sequence length.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 1,
+      "evidence_keywords": ["block-wise tiling", "SRAM", "HBM"],
+      "answer_keywords": ["tiling", "SRAM"]
+    },
+    {
+      "id": "R03",
+      "question": "What A100 throughput and end-to-end GPT training speedup does FlashAttention-2 achieve?",
+      "expected_answer": "Up to 225 TFLOPs/s on A100 (73% peak) and 2.8x end-to-end GPT training speedup.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 2,
+      "evidence_keywords": ["225 TFLOPs/s", "2.8x"],
+      "answer_keywords": ["225", "2.8x"]
+    },
+    {
+      "id": "R04",
+      "question": "What dataset and context lengths were used to evaluate FlashAttention-2?",
+      "expected_answer": "OpenWebText with context lengths from 2K up to 16K tokens.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 2,
+      "evidence_keywords": ["OpenWebText", "2K", "16K"],
+      "answer_keywords": ["OpenWebText", "16K"]
+    },
+    {
+      "id": "R05",
+      "question": "What are the stated limitations of FlashAttention-2?",
+      "expected_answer": "Requires architecture-specific CUDA/Triton kernels tuned for SRAM and offers smaller gains during single-token decoding.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 2,
+      "evidence_keywords": ["CUDA/Triton kernels", "single-token autoregressive decoding"],
+      "answer_keywords": ["CUDA", "decoding"]
+    },
+    {
+      "id": "R06",
+      "question": "Which Transformer projection layers does LoRA inject trainable low-rank matrices into?",
+      "expected_answer": "Attention projection layers W_q and W_v.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 3,
+      "evidence_keywords": ["W_q", "W_v", "low-rank"],
+      "answer_keywords": ["W_q", "W_v"]
+    },
+    {
+      "id": "R07",
+      "question": "By how much does LoRA reduce trainable parameters and GPU memory on GPT-3 175B?",
+      "expected_answer": "10,000x fewer trainable parameters (~18M) and 3x lower GPU memory with zero inference latency.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 3,
+      "evidence_keywords": ["10,000x", "18M", "3x"],
+      "answer_keywords": ["10,000", "3x"]
+    },
+    {
+      "id": "R08",
+      "question": "What three techniques does QLoRA introduce to fine-tune 65B models on a single 48 GB GPU?",
+      "expected_answer": "4-bit NormalFloat (NF4) quantization, Double Quantization, and Paged Optimizers.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 4,
+      "evidence_keywords": ["NF4", "Double Quantization", "Paged Optimizers"],
+      "answer_keywords": ["NF4", "Double Quantization", "Paged Optimizers"]
+    },
+    {
+      "id": "R09",
+      "question": "What dataset did QLoRA fine-tune Guanaco-65B on and what Vicuna benchmark score did it reach?",
+      "expected_answer": "OASST1 dataset; achieved 99.3% of ChatGPT performance on Vicuna.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 4,
+      "evidence_keywords": ["OASST1", "99.3%", "Vicuna"],
+      "answer_keywords": ["OASST1", "99.3%"]
+    },
+    {
+      "id": "R10",
+      "question": "What training overhead limitation does QLoRA incur due to 4-bit dequantization?",
+      "expected_answer": "Roughly 30% training latency overhead.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 4,
+      "evidence_keywords": ["30%", "dequantization"],
+      "answer_keywords": ["30%"]
+    },
+    {
+      "id": "R11",
+      "question": "How much KV-cache memory do traditional LLM serving engines waste and how does PagedAttention solve it?",
+      "expected_answer": "They waste 60% to 80% due to fragmentation; PagedAttention partitions KV cache into fixed-size non-contiguous blocks via a block table.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 5,
+      "evidence_keywords": ["60% to 80%", "non-contiguous KV blocks"],
+      "answer_keywords": ["60%", "block"]
+    },
+    {
+      "id": "R12",
+      "question": "What datasets and throughput improvements are reported for vLLM with PagedAttention?",
+      "expected_answer": "ShareGPT and Alpaca traces; reduces KV-cache waste under 4% and achieves 2x to 4x higher throughput.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 5,
+      "evidence_keywords": ["ShareGPT", "Alpaca", "under 4%", "2x to 4x"],
+      "answer_keywords": ["ShareGPT", "2x"]
+    },
+    {
+      "id": "R13",
+      "question": "What limitation is noted for PagedAttention on very short sequences?",
+      "expected_answer": "Block table lookup introduces minor kernel indirection overhead when sequence lengths are very short.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 5,
+      "evidence_keywords": ["kernel indirection", "very short"],
+      "answer_keywords": ["indirection"]
+    },
+    {
+      "id": "R14",
+      "question": "How does Speculative Decoding verify candidate tokens from the draft model M_q?",
+      "expected_answer": "The target model M_p verifies gamma=4 to 5 candidate tokens in one parallel forward pass using modified rejection sampling.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 6,
+      "evidence_keywords": ["rejection sampling", "parallel forward pass"],
+      "answer_keywords": ["rejection sampling", "parallel"]
+    },
+    {
+      "id": "R15",
+      "question": "What models, datasets, and speedups were measured for Speculative Decoding?",
+      "expected_answer": "T5-XXL (11B) with T5-small (60M) on WMT14 En-De and CNN/DailyMail, achieving 2.3x to 3.4x wall-clock speedup.",
+      "expected_filename": "research_efficient_transformers_survey.pdf",
+      "expected_page": 6,
+      "evidence_keywords": ["T5-XXL", "WMT14", "2.3x to 3.4x"],
+      "answer_keywords": ["T5-XXL", "2.3x"]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "id": "OOS1",
+      "mode": "college",
+      "question": "What is the exact boiling point of liquid nitrogen in Kelvin?"
+    },
+    {
+      "id": "OOS2",
+      "mode": "college",
+      "question": "Who won the 2022 FIFA World Cup Golden Boot award?"
+    },
+    {
+      "id": "OOS3",
+      "mode": "college",
+      "question": "What ingredients are required to bake classic French croissants?"
+    },
+    {
+      "id": "OOS4",
+      "mode": "research",
+      "question": "What is the current share price and market capitalization of NVIDIA?"
+    },
+    {
+      "id": "OOS5",
+      "mode": "research",
+      "question": "How many chromosomes are present in a diploid human somatic cell?"
+    }
+  ]
+}
