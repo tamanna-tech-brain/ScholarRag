@@ -117,6 +117,7 @@ export default function AuthPage() {
                 <input
                   id="auth-name"
                   type="text"
+                  autoComplete="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -133,6 +134,7 @@ export default function AuthPage() {
               <input
                 id="auth-email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -151,6 +153,7 @@ export default function AuthPage() {
               <input
                 id="auth-password"
                 type="password"
+                autoComplete={isRegister ? 'new-password' : 'current-password'}
                 required
                 minLength={6}
                 value={password}
