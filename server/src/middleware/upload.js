@@ -7,11 +7,19 @@ function createUploadMiddleware(maxFileSizeMb = 20) {
 
   const storage = multer.memoryStorage();
 
+  const allowedMimes = new Set([
+    'application/pdf',
+    'application/x-pdf',
+    'application/acrobat',
+    'application/octet-stream',
+    'binary/octet-stream',
+    '',
+  ]);
+
   const fileFilter = (_req, file, cb) => {
     const ext = path.extname(file.originalname || '').toLowerCase();
-    const validMime =
-      file.mimetype === 'application/pdf' || file.mimetype === 'application/x-pdf';
-    if (ext !== '.pdf' || !validMime) {
+    const mime = (file.mimetype || '').toLowerCase();
+    if (ext !== '.pdf' || !allowedMimes.has(mime)) {
       return cb(new AppError(400, 'Only PDF files (.pdf) are allowed.'));
     }
     cb(null, true);
@@ -28,8 +36,8 @@ function assertPdfMagicBytes(buffer) {
   if (!buffer || buffer.length < 5) {
     throw new AppError(400, 'Uploaded PDF file is empty or too small.');
   }
-  const header = buffer.subarray(0, 5).toString('ascii');
-  if (header !== '%PDF-') {
+  const head = buffer.subarray(0, 1024);
+  if (!head.includes(Buffer.from('%PDF-'))) {
     throw new AppError(400, 'Invalid PDF signature. File contents are not a valid PDF.');
   }
 }

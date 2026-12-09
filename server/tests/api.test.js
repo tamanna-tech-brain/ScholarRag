@@ -255,7 +255,7 @@ describe('ScholarRAG Express API', () => {
       });
     expect(bigUpload.status).toBe(413);
 
-    // 4) Valid PDF succeeds and triggers mocked RAG ingest
+    // 4) Valid PDF succeeds (including Windows application/octet-stream MIME) and triggers mocked RAG ingest
     const validPdf = Buffer.from('%PDF-1.4\n1 0 obj\n<<>>\nendobj\n');
     const okUpload = await request(app)
       .post(`/api/workspaces/${wsId}/documents/upload`)
@@ -268,6 +268,16 @@ describe('ScholarRAG Express API', () => {
     expect(okUpload.body.document.status).toBe('indexed');
     expect(okUpload.body.document.pageCount).toBe(3);
     expect(mockRag.ingestPdf).toHaveBeenCalledTimes(1);
+
+    const octetUpload = await request(app)
+      .post(`/api/workspaces/${wsId}/documents/upload`)
+      .set('Authorization', `Bearer ${alice.token}`)
+      .attach('file', validPdf, {
+        filename: 'windows_notes.pdf',
+        contentType: 'application/octet-stream',
+      });
+    expect(octetUpload.status).toBe(201);
+    expect(octetUpload.body.document.status).toBe('indexed');
 
     // 5) RAG failure marks document status='failed' and surfaces 502 cleanly
     mockRag.ingestPdf.mockRejectedValueOnce(new AppError(502, 'RAG service unavailable'));

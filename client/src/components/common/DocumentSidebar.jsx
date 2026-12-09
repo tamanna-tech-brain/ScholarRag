@@ -48,37 +48,65 @@ export default function DocumentSidebar({
   const fileInputRef = useRef(null);
   const [uploadState, setUploadState] = useState(null); // { filename, progress, stage }
   const [uploadError, setUploadError] = useState('');
+  const [isDragging, setIsDragging] = useState(false);
 
-  async function handleFileSelect(e) {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-
-    if (!file.name.toLowerCase().endsWith('.pdf')) {
-      setUploadError('Please select a PDF file (.pdf).');
-      return;
-    }
+  async function processFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (files.length === 0) return;
 
     setUploadError('');
-    setUploadState({ filename: file.name, progress: 0, stage: 'uploading' });
+    for (const file of files) {
+      if (!file.name.toLowerCase().endsWith('.pdf')) {
+        setUploadError(`"${file.name}" is not a PDF file (.pdf).`);
+        continue;
+      }
 
-    try {
-      const res = await api.uploadPdfWithProgress(workspaceId, file, {
-        onUploadProgress: (pct) => {
-          setUploadState((prev) =>
-            prev ? { ...prev, progress: pct, stage: pct >= 100 ? 'processing' : 'uploading' } : prev
-          );
-        },
-        onProcessingStart: () => {
-          setUploadState((prev) => (prev ? { ...prev, progress: 100, stage: 'processing' } : prev));
-        },
-      });
-      setUploadState(null);
-      onUploaded(res.document);
-    } catch (err) {
-      setUploadState(null);
-      setUploadError(err.message || 'Upload failed.');
+      setUploadState({ filename: file.name, progress: 0, stage: 'uploading' });
+      try {
+        const res = await api.uploadPdfWithProgress(workspaceId, file, {
+          onUploadProgress: (pct) => {
+            setUploadState((prev) =>
+              prev ? { ...prev, progress: pct, stage: pct >= 100 ? 'processing' : 'uploading' } : prev
+            );
+          },
+          onProcessingStart: () => {
+            setUploadState((prev) => (prev ? { ...prev, progress: 100, stage: 'processing' } : prev));
+          },
+        });
+        setUploadState(null);
+        onUploaded(res.document);
+      } catch (err) {
+        setUploadState(null);
+        setUploadError(err.message || 'Upload failed.');
+        break;
+      }
     }
+  }
+
+  async function handleFileSelect(e) {
+    const files = e.target.files;
+    await processFiles(files);
+    e.target.value = '';
+  }
+
+  function handleDragOver(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!uploadState) setIsDragging(true);
+  }
+
+  function handleDragLeave(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  }
+
+  async function handleDrop(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+    if (uploadState) return;
+    await processFiles(e.dataTransfer?.files);
   }
 
   async function handleDelete(docId) {
@@ -116,10 +144,16 @@ export default function DocumentSidebar({
       </div>
 
       {/* Upload Dropzone / Button */}
-      <div className="p-4 border-b border-slate-100">
+      <div
+        className="p-4 border-b border-slate-100"
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+      >
         <input
           ref={fileInputRef}
           type="file"
+          multiple
           accept=".pdf,application/pdf"
           onChange={handleFileSelect}
           className="hidden"
@@ -130,7 +164,11 @@ export default function DocumentSidebar({
           disabled={Boolean(uploadState)}
           onClick={() => fileInputRef.current?.click()}
           className={`w-full border-2 border-dashed rounded-xl p-3.5 text-center transition cursor-pointer ${
-            isCollege
+            isDragging
+              ? isCollege
+                ? 'border-indigo-500 bg-indigo-50'
+                : 'border-emerald-500 bg-emerald-50'
+              : isCollege
               ? 'border-indigo-200 hover:border-indigo-400 hover:bg-indigo-50/40'
               : 'border-emerald-200 hover:border-emerald-400 hover:bg-emerald-50/40'
           } disabled:opacity-60`}
@@ -139,7 +177,7 @@ export default function DocumentSidebar({
             className={`h-5 w-5 mx-auto ${isCollege ? 'text-indigo-600' : 'text-emerald-600'}`}
           />
           <span className="block mt-1.5 text-xs font-semibold text-slate-800">
-            Upload PDF Document
+            {isDragging ? 'Drop PDF here to upload' : 'Click or Drag & Drop PDF'}
           </span>
           <span className="block text-[11px] text-slate-500 mt-0.5">
             Max 20 MB · Page citations preserved
