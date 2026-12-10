@@ -173,6 +173,17 @@ describe('ScholarRAG Express API', () => {
       .send({ name: 'Bad', mode: 'invalid' });
     expect(badWs.status).toBe(400);
 
+    // Invalid chunk overlap >= chunk size rejected
+    const badChunkWs = await request(app)
+      .post('/api/workspaces')
+      .set('Authorization', `Bearer ${alice.token}`)
+      .send({
+        name: 'Bad Chunking',
+        mode: 'college',
+        settings: { chunkSize: 150, chunkOverlap: 150 },
+      });
+    expect(badChunkWs.status).toBe(400);
+
     // Create college workspace
     const createRes = await request(app)
       .post('/api/workspaces')
@@ -368,12 +379,18 @@ describe('ScholarRAG Express API', () => {
     const updatedDoc1 = await Document.findById(doc1.id);
     expect(updatedDoc1.extraction.problem).toBe('High memory footprint in KV cache');
 
-    // Compare requires 2+ docs
+    // Compare requires 2+ distinct indexed docs
     const onePaper = await request(app)
       .post(`/api/workspaces/${resWs.id}/research/compare`)
       .set('Authorization', `Bearer ${alice.token}`)
       .send({ docIds: [doc1.id] });
     expect(onePaper.status).toBe(400);
+
+    const dupPaper = await request(app)
+      .post(`/api/workspaces/${resWs.id}/research/compare`)
+      .set('Authorization', `Bearer ${alice.token}`)
+      .send({ docIds: [doc1.id, doc1.id] });
+    expect(dupPaper.status).toBe(400);
 
     const cmpRes = await request(app)
       .post(`/api/workspaces/${resWs.id}/research/compare`)

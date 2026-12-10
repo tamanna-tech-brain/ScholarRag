@@ -3,6 +3,19 @@ import { Send, Trash2, AlertTriangle, Loader2, Sparkles, AlertCircle } from 'luc
 import { api } from '../../api/client';
 import CitationList from '../common/CitationList';
 
+function renderFormattedContent(text) {
+  const parts = String(text || '').split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) =>
+    part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
+      <strong key={idx} className="font-semibold">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      <span key={idx}>{part}</span>
+    )
+  );
+}
+
 export default function ChatPanel({
   workspaceId,
   mode,
@@ -144,7 +157,9 @@ export default function ChatPanel({
                       Insufficient Document Context
                     </div>
                   )}
-                  <div className="whitespace-pre-wrap leading-relaxed">{msg.content}</div>
+                  <div className="whitespace-pre-wrap leading-relaxed">
+                    {renderFormattedContent(msg.content)}
+                  </div>
                   {!isUser && <CitationList citations={msg.citations} />}
                 </div>
               </div>

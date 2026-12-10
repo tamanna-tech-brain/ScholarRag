@@ -43,6 +43,14 @@ function createWorkspaceRouter({ ragClient }) {
       if (!['college', 'research'].includes(mode)) {
         throw new AppError(400, "Workspace mode must be 'college' or 'research'.");
       }
+      if (
+        settings &&
+        settings.chunkSize !== undefined &&
+        settings.chunkOverlap !== undefined &&
+        Number(settings.chunkOverlap) >= Number(settings.chunkSize)
+      ) {
+        throw new AppError(400, 'chunkOverlap must be strictly smaller than chunkSize.');
+      }
 
       const workspace = await Workspace.create({
         name: String(name).trim(),
@@ -99,6 +107,9 @@ function createWorkspaceRouter({ ragClient }) {
         if (settings.chunkSize !== undefined) workspace.settings.chunkSize = settings.chunkSize;
         if (settings.chunkOverlap !== undefined) {
           workspace.settings.chunkOverlap = settings.chunkOverlap;
+        }
+        if (workspace.settings.chunkOverlap >= workspace.settings.chunkSize) {
+          throw new AppError(400, 'chunkOverlap must be strictly smaller than chunkSize.');
         }
       }
 

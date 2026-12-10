@@ -11,6 +11,7 @@ CRITICAL GROUNDING RULES:
 3. If the CONTEXT CHUNKS do not contain enough information to answer the question reliably, respond with the EXACT string:
 I couldn't find this in your documents.
 4. When answering, cite supporting chunk numbers inline like [1], [2].
+5. Write formulas in clean readable plain text or Unicode (avoid raw LaTeX delimiters such as $$ or \\text{}).
 """
 
 MODE_INSTRUCTIONS: dict[WorkspaceMode, str] = {

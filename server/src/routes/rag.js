@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const Document = require('../models/Document');
 const ChatMessage = require('../models/ChatMessage');
 const { requireAuth } = require('../middleware/auth');
@@ -131,13 +132,16 @@ function createRagRouter({ ragClient }) {
         throw new AppError(400, 'Paper extraction is only available in Research mode.');
       }
       const { docId, topK } = req.body || {};
-      if (!docId) {
-        throw new AppError(400, 'docId is required for paper extraction.');
+      if (!docId || !mongoose.Types.ObjectId.isValid(docId)) {
+        throw new AppError(400, 'A valid docId is required for paper extraction.');
       }
 
       const doc = await Document.findOne({ _id: docId, workspaceId: workspace._id });
       if (!doc) {
         throw new AppError(404, 'Document not found in this workspace.');
+      }
+      if (doc.status !== 'indexed') {
+        throw new AppError(400, 'Document must be indexed before extraction.');
       }
 
       const result = await ragClient.researchExtract({
@@ -173,16 +177,21 @@ function createRagRouter({ ragClient }) {
         throw new AppError(400, 'Paper comparison is only available in Research mode.');
       }
       const { docIds, aspect, topKPerPaper = 4 } = req.body || {};
-      if (!Array.isArray(docIds) || docIds.length < 2) {
-        throw new AppError(400, 'Select at least 2 papers (docIds) to compare.');
+      const uniqueIds = Array.isArray(docIds) ? [...new Set(docIds.map(String))] : [];
+      if (uniqueIds.length < 2) {
+        throw new AppError(400, 'Select at least 2 distinct papers (docIds) to compare.');
+      }
+      if (uniqueIds.some((id) => !mongoose.Types.ObjectId.isValid(id))) {
+        throw new AppError(400, 'All selected docIds must be valid document identifiers.');
       }
 
       const docs = await Document.find({
-        _id: { $in: docIds },
+        _id: { $in: uniqueIds },
         workspaceId: workspace._id,
+        status: 'indexed',
       }).lean();
       if (docs.length < 2) {
-        throw new AppError(404, 'At least 2 selected documents must exist in this workspace.');
+        throw new AppError(404, 'At least 2 indexed documents must exist in this workspace.');
       }
 
       const result = await ragClient.researchCompare({
